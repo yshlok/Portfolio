@@ -5,8 +5,7 @@ interface SectionRailProps {
 const SECTIONS = [
   { id: 'intro', code: '01', label: 'INTRO' },
   { id: 'work', code: '02', label: 'WORK' },
-  { id: 'sandbox', code: '03', label: 'SANDBOX' },
-  { id: 'craft', code: '04', label: 'CRAFT' },
+  { id: 'craft', code: '03', label: 'CRAFT' },
 ];
 
 export function SectionRail({ activeSection }: SectionRailProps) {

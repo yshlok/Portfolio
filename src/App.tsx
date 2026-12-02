@@ -1,16 +1,15 @@
 import { useEffect, useState } from 'react';
 import { CraftSection } from './components/CraftSection';
-import { DotMatrixBackdrop } from './components/DotMatrixBackdrop';
+import { EclipseCanvas } from './components/EclipseCanvas';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
-import { SandboxSection } from './components/SandboxSection';
 import { SectionRail } from './components/SectionRail';
 import { TargetCursor } from './components/TargetCursor';
 import { WorkSection } from './components/WorkSection';
 import type { ToneId } from './data/projects';
 
-const SECTION_IDS = ['intro', 'work', 'sandbox', 'craft'];
+const SECTION_IDS = ['intro', 'work', 'craft'];
 
 export function App() {
   const [tone, setTone] = useState<ToneId>('amber');
@@ -27,7 +26,6 @@ export function App() {
       const total = doc.scrollHeight - window.innerHeight;
       setScrollProgress(total > 0 ? window.scrollY / total : 0);
 
-      // Determine active section for floating pill & navbar highlight
       const probeY = window.scrollY + window.innerHeight * 0.35;
       let current = 'intro';
       for (const id of SECTION_IDS) {
@@ -46,7 +44,7 @@ export function App() {
 
   return (
     <div className="relative min-h-screen">
-      <DotMatrixBackdrop tone={tone} />
+      <EclipseCanvas tone={tone} />
       <div className="subtle-grain" aria-hidden="true" />
       <TargetCursor />
 
@@ -62,8 +60,7 @@ export function App() {
       <main className="relative z-10">
         <Hero />
         <WorkSection />
-        <SandboxSection tone={tone} />
-        <CraftSection />
+        <CraftSection tone={tone} />
       </main>
 
       <Footer />

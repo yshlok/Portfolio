@@ -25,15 +25,15 @@ export function WorkSection() {
   const selectedProject = selectedIndex >= 0 ? visibleProjects[selectedIndex] : null;
 
   return (
-    <section id="work" className="relative px-6 py-28 sm:px-8">
-      <div className="mx-auto max-w-6xl">
+    <section id="work" className="relative border-t border-white/[0.06] px-6 py-24 sm:px-10 lg:px-14">
+      <div className="mx-auto w-full max-w-[1440px] xl:pr-20">
         {/* Header & Filter Tabs */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
+          viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.55 }}
-          className="mb-14 flex flex-wrap items-end justify-between gap-6"
+          className="mb-12 flex flex-wrap items-end justify-between gap-6"
         >
           <div>
             <p className="font-mono-code text-xs tracking-[0.22em] text-zinc-500">02 · SELECTED WORK</p>
@@ -74,7 +74,7 @@ export function WorkSection() {
           </div>
         </motion.div>
 
-        {/* Project Grid */}
+        {/* Wide 3-Column Grid */}
         <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
           {visibleProjects.map((project, idx) => (
             <motion.article
@@ -92,7 +92,6 @@ export function WorkSection() {
               }}
               className="glass-card group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-1.5 hover:border-white/20"
             >
-              {/* Cursor-tracking spotlight */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 z-10 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
@@ -103,7 +102,7 @@ export function WorkSection() {
               />
 
               <div>
-                <div className="relative h-48 w-full border-b border-white/[0.06]">
+                <div className="relative h-52 w-full border-b border-white/[0.06]">
                   <ProjectArtwork
                     motif={project.motif}
                     index={project.index}

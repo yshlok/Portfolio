@@ -4,11 +4,11 @@ Minimalist dark-mode portfolio built with React, TypeScript, Tailwind CSS v4, Fr
 
 ## Features
 
-- **Interactive Dot-Matrix Backdrop**: Cursor proximity illumination, ambient drift, and click waves.
+- **Black Hole & Space Particles Backdrop**: Breathing event-horizon corona, drifting orbital particles, and pointer-reactive ripples.
 - **Target Reticle Cursor**: Rotating 4-corner aiming reticle that snaps and resizes around hovered buttons, links, and cards on desktop.
 - **6 Dark-Mode Accent Tones**: Switchable directly from the top navigation bar.
-- **Projects Showcase (`src/data/projects.ts`)**: Filterable showcase for apps, software, and websites with a keyboard-navigable inspector modal.
-- **Interactive Sandbox**: Built-in **Price Tape** simulator, **Beat Grid** step sequencer, and **Gravity Box** particle playground.
+- **Projects Showcase (`src/data/projects.ts`)**: Filterable showcase for apps, software, and websites with animated motifs and a keyboard-navigable inspector modal.
+- **Integrated Craft Bento**: Subtle interactive signal cards, animated command ticks, rhythm bars, and drift canvas woven directly into the layout.
 - **Zero Native Scrollbars**: Hidden native scrollbars with a razor-thin top progress indicator and floating section rail.
 
 ## Adding or Editing Projects
