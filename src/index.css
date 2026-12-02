@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+:root,
+html[data-tone="amber"] {
+  --bg-void: #070709;
+  --bg-surface: #0d0d11;
+  --accent: #f59e0b;
+  --accent-contrast: #09090b;
+  --accent-soft: rgba(245, 158, 11, 0.18);
+  --accent-ring: rgba(245, 158, 11, 0.42);
+}
+
+html[data-tone="crimson"] {
+  --bg-void: #070608;
+  --bg-surface: #0f0b0e;
+  --accent: #f43f5e;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(244, 63, 94, 0.18);
+  --accent-ring: rgba(244, 63, 94, 0.44);
+}
+
+html[data-tone="violet"] {
+  --bg-void: #07070b;
+  --bg-surface: #0d0c14;
+  --accent: #8b5cf6;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(139, 92, 246, 0.2);
+  --accent-ring: rgba(139, 92, 246, 0.45);
+}
+
+html[data-tone="emerald"] {
+  --bg-void: #060908;
+  --bg-surface: #0a100e;
+  --accent: #10b981;
+  --accent-contrast: #04100b;
+  --accent-soft: rgba(16, 185, 129, 0.18);
+  --accent-ring: rgba(16, 185, 129, 0.44);
+}
+
+html[data-tone="cyan"] {
+  --bg-void: #06080b;
+  --bg-surface: #0a0f14;
+  --accent: #38bdf8;
+  --accent-contrast: #06121a;
+  --accent-soft: rgba(56, 189, 248, 0.18);
+  --accent-ring: rgba(56, 189, 248, 0.44);
+}
+
+html[data-tone="mono"] {
+  --bg-void: #060607;
+  --bg-surface: #0d0d10;
+  --accent: #e4e4e7;
+  --accent-contrast: #09090b;
+  --accent-soft: rgba(228, 228, 231, 0.14);
+  --accent-ring: rgba(228, 228, 231, 0.4);
+}
+
+/* Hide native scrollbars everywhere cleanly */
+*,
+*::before,
+*::after {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+  box-sizing: border-box;
+}
+
+*::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-void);
+  color: #f4f4f6;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-void);
+  color: #f4f4f6;
+  font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.4s ease;
+}
+
+/* Hide default cursor only when fine-pointer target reticle is active */
+@media (pointer: fine) {
+  html.reticle-active,
+  html.reticle-active * {
+    cursor: none !important;
+  }
+}
+
+::selection {
+  background-color: var(--accent-soft);
+  color: #ffffff;
+}
+
+.font-display {
+  font-family: "Syne", sans-serif;
+}
+
+.font-editorial {
+  font-family: "Instrument Serif", Georgia, serif;
+}
+
+.font-mono-code {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.subtle-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  opacity: 0.024;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.glass-card {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.035) 0%, rgba(255, 255, 255, 0.008) 100%),
+    var(--bg-surface);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
