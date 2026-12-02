@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 
-const TARGET_SELECTOR = 'a, button, [data-target="true"]';
+const TARGET_SELECTOR = 'a, button, [data-aim="true"]';
+const MAX_AIM_WIDTH = 260;
+const MAX_AIM_HEIGHT = 88;
 
 /**
  * Rotating 4-corner aiming reticle cursor (desktop fine pointers only).
- * Idle: smoothly spins as a 28x28 aiming square around the pointer.
- * Hovering interactive elements: locks upright (0deg) and morphs to hug the element's rectangle.
+ * Locks onto small buttons/links/pills (<= 260x88) and keeps both the
+ * corner brackets and center dot matched to the active theme color.
  */
 export function TargetCursor() {
   const [enabled, setEnabled] = useState(false);
@@ -36,7 +38,6 @@ export function TargetCursor() {
     let pressed = false;
     let hoveredEl: HTMLElement | null = null;
 
-    // Animated state
     let curX = mouseX;
     let curY = mouseY;
     let curW = 28;
@@ -46,16 +47,22 @@ export function TargetCursor() {
     let dotY = mouseY;
     let raf = 0;
 
-    const findTarget = (node: EventTarget | null): HTMLElement | null => {
+    const findSmallTarget = (node: EventTarget | null): HTMLElement | null => {
       if (!(node instanceof Element)) return null;
-      return node.closest<HTMLElement>(TARGET_SELECTOR);
+      const el = node.closest<HTMLElement>(TARGET_SELECTOR);
+      if (!el || el.hasAttribute('data-no-aim')) return null;
+      const rect = el.getBoundingClientRect();
+      if (rect.width > MAX_AIM_WIDTH || rect.height > MAX_AIM_HEIGHT) {
+        return null;
+      }
+      return el;
     };
 
     const onPointerMove = (e: PointerEvent) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
       visible = true;
-      hoveredEl = findTarget(e.target);
+      hoveredEl = findSmallTarget(e.target);
     };
 
     const onPointerDown = () => {
@@ -77,7 +84,6 @@ export function TargetCursor() {
     document.addEventListener('mouseleave', onMouseLeave);
 
     const tick = () => {
-      // Clear stale hovered element if unmounted (e.g. closing modal)
       if (hoveredEl && !document.contains(hoveredEl)) {
         hoveredEl = null;
       }
@@ -89,27 +95,32 @@ export function TargetCursor() {
 
       if (hoveredEl) {
         const rect = hoveredEl.getBoundingClientRect();
-        const pad = rect.width < 36 ? 8 : 10;
-        targetX = rect.left + rect.width * 0.5;
-        targetY = rect.top + rect.height * 0.5;
-        targetW = rect.width + pad * 2;
-        targetH = rect.height + pad * 2;
+        if (rect.width > MAX_AIM_WIDTH || rect.height > MAX_AIM_HEIGHT) {
+          hoveredEl = null;
+        } else {
+          const pad = rect.width < 36 ? 7 : 9;
+          targetX = rect.left + rect.width * 0.5;
+          targetY = rect.top + rect.height * 0.5;
+          targetW = rect.width + pad * 2;
+          targetH = rect.height + pad * 2;
 
-        // Smoothly settle angle to nearest multiple of 360 (0deg upright)
-        const nearestTurn = Math.round(curAngle / 360) * 360;
-        curAngle += (nearestTurn - curAngle) * 0.24;
-      } else {
+          const nearestTurn = Math.round(curAngle / 360) * 360;
+          curAngle += (nearestTurn - curAngle) * 0.26;
+        }
+      }
+
+      if (!hoveredEl) {
         curAngle += 1.35;
       }
 
-      const ease = hoveredEl ? 0.26 : 0.22;
+      const ease = hoveredEl ? 0.28 : 0.22;
       curX += (targetX - curX) * ease;
       curY += (targetY - curY) * ease;
-      curW += (targetW - curW) * 0.26;
-      curH += (targetH - curH) * 0.26;
+      curW += (targetW - curW) * 0.28;
+      curH += (targetH - curH) * 0.28;
 
-      dotX += (mouseX - dotX) * 0.45;
-      dotY += (mouseY - dotY) * 0.45;
+      dotX += (mouseX - dotX) * 0.48;
+      dotY += (mouseY - dotY) * 0.48;
 
       const box = boxRef.current;
       const dot = dotRef.current;
@@ -126,7 +137,7 @@ export function TargetCursor() {
 
       if (dot) {
         dot.style.opacity = visible && !hoveredEl ? '1' : '0';
-        dot.style.transform = `translate3d(${dotX - 2}px, ${dotY - 2}px, 0)`;
+        dot.style.transform = `translate3d(${dotX - 2.5}px, ${dotY - 2.5}px, 0)`;
       }
 
       raf = requestAnimationFrame(tick);
@@ -147,7 +158,6 @@ export function TargetCursor() {
 
   return (
     <>
-      {/* 4-corner aiming square/rectangle */}
       <div
         ref={boxRef}
         aria-hidden="true"
@@ -175,11 +185,15 @@ export function TargetCursor() {
         />
       </div>
 
-      {/* Tiny center aiming dot when idle */}
+      {/* Center aiming dot tinted with active theme color */}
       <div
         ref={dotRef}
         aria-hidden="true"
-        className="pointer-events-none fixed top-0 left-0 z-[70] h-1 w-1 rounded-full bg-white opacity-0 transition-opacity duration-150"
+        className="pointer-events-none fixed top-0 left-0 z-[70] h-[5px] w-[5px] rounded-full opacity-0 transition-opacity duration-150"
+        style={{
+          backgroundColor: 'var(--accent)',
+          boxShadow: '0 0 8px var(--accent-ring)',
+        }}
       />
     </>
   );

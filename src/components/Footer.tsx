@@ -5,7 +5,7 @@ const CURRENT_YEAR = new Date().getFullYear();
 export function Footer() {
   return (
     <footer className="relative border-t border-white/[0.06] px-6 py-10 sm:px-10 lg:px-14">
-      <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-4 font-mono-code text-xs text-zinc-500 xl:pr-20">
+      <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-4 font-mono-code text-xs text-zinc-500 xl:pr-16">
         <span>SHLOK · {CURRENT_YEAR}</span>
 
         <div className="flex items-center gap-6">

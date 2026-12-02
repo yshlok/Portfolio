@@ -24,98 +24,99 @@ export interface Project {
   index: string;
   title: string;
   category: ProjectCategory;
-  status: 'Live' | 'Building' | 'Upcoming';
+  status: 'Live' | 'In Progress' | 'Upcoming';
   year: string;
   tagline: string;
   description: string;
   stack: string[];
   motif: ProjectMotif;
+  /**
+   * Drop image/video thumbnails inside public/thumbnails/ and set:
+   * thumbnail: '/thumbnails/your-file.png'
+   */
+  thumbnail?: string;
   repoUrl?: string;
   liveUrl?: string;
-  mediaUrl?: string;
 }
 
-/**
- * Clean, chill project list — easy to swap in your real builds & upcoming ideas anytime.
- */
 export const PROJECTS: Project[] = [
   {
-    id: 'portfolio-site',
+    id: 'project-01',
     index: '01',
-    title: 'Personal Portfolio',
+    title: 'Portfolio',
     category: 'website',
     status: 'Live',
     year: '2026',
-    tagline: 'Interactive dark-mode site with magnetic reticle cursor and mini sandbox.',
+    tagline: 'Interactive dark-mode showcase built from scratch.',
     description:
-      'Built from scratch with React, Canvas dot-matrix physics, custom snapping target cursor, and interchangeable dark palettes — zero stock templates or AI images.',
-    stack: ['React', 'TypeScript', 'Canvas'],
+      'Built with React, TypeScript, Framer Motion spring physics, an orbital event-horizon backdrop, and a custom magnetic reticle cursor.',
+    stack: ['React', 'TypeScript', 'Motion'],
     motif: 'orbit',
     repoUrl: 'https://github.com/yshlok/Portfolio',
   },
   {
-    id: 'quick-focus-app',
+    id: 'project-02',
     index: '02',
-    title: 'Tempo',
+    title: 'Project Slot 02',
     category: 'app',
-    status: 'Building',
+    status: 'Upcoming',
     year: '2026',
-    tagline: 'Minimal offline-first companion app for deep sessions and quick notes.',
+    tagline: 'Ready for your next app thumbnail and build notes.',
     description:
-      'Designed around instant launch, keyboard-first navigation, and clean local storage so nothing gets in the way while working or editing.',
-    stack: ['TypeScript', 'Local-First', 'Mobile / Web'],
+      'Drop a thumbnail inside public/thumbnails/ and swap in your app name, stack, and links inside src/data/projects.ts.',
+    stack: ['App', 'UI', 'TypeScript'],
     motif: 'pulse',
   },
   {
-    id: 'media-organizer-sw',
+    id: 'project-03',
     index: '03',
-    title: 'ClipSort',
+    title: 'Project Slot 03',
     category: 'software',
-    status: 'Building',
+    status: 'Upcoming',
     year: '2026',
-    tagline: 'Lightweight desktop utility for organizing footage, assets, and exports.',
+    tagline: 'Reserved slot for desktop software and utilities.',
     description:
-      'Desktop tool built to batch-sort project clips, rename takes cleanly, and keep edit folders structured automatically without bloat.',
-    stack: ['Desktop', 'File IO', 'Automation'],
+      'Drop a thumbnail inside public/thumbnails/ and update this card whenever you are ready to showcase your software.',
+    stack: ['Software', 'Desktop', 'Tools'],
     motif: 'window',
   },
   {
-    id: 'tape-reader-web',
+    id: 'project-04',
     index: '04',
-    title: 'Session Tape',
+    title: 'Project Slot 04',
     category: 'website',
     status: 'Upcoming',
-    year: 'Next',
-    tagline: 'Clean interactive browser workspace for journaling setups and price action.',
+    year: '2026',
+    tagline: 'Reserved slot for web experiences and experiments.',
     description:
-      'An upcoming web app focused on clean dark-mode charting notes, session review tags, and fast visual replay without noisy clutter.',
-    stack: ['Charts', 'Web App', 'Analytics'],
+      'Drop a thumbnail inside public/thumbnails/ and fill in the project description, tags, and live link.',
+    stack: ['Web', 'Interactive', 'Frontend'],
     motif: 'chart',
   },
   {
-    id: 'launcher-sw',
+    id: 'project-05',
     index: '05',
-    title: 'Deck',
+    title: 'Project Slot 05',
     category: 'software',
     status: 'Upcoming',
     year: 'Next',
-    tagline: 'Fast dark desktop launcher for scripts, dev folders, and daily tools.',
+    tagline: 'Open showcase slot for upcoming builds.',
     description:
-      'Upcoming command bar utility that indexes local repos, apps, and custom shortcuts with sub-frame keyboard speed.',
-    stack: ['System', 'Shortcuts', 'Fast Search'],
+      'Ready to hold another desktop tool, script, or web build as you add projects one by one.',
+    stack: ['Software', 'Automation', 'CLI'],
     motif: 'layers',
   },
   {
-    id: 'next-app-slot',
+    id: 'project-06',
     index: '06',
-    title: 'Next Idea',
+    title: 'Project Slot 06',
     category: 'app',
     status: 'Upcoming',
     year: 'Next',
-    tagline: 'Open slot reserved for whatever cool app comes together next.',
+    tagline: 'Open showcase slot for future apps.',
     description:
-      'Space saved for the next side build — swap in screenshots, links, and stack notes right inside src/data/projects.ts.',
-    stack: ['App', 'Prototype', 'Dark UI'],
+      'Ready to showcase your next app release with custom screenshots or video loops from public/thumbnails/.',
+    stack: ['App', 'Cross-Platform', 'Clean UI'],
     motif: 'grid',
   },
 ];

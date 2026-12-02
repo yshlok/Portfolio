@@ -3,15 +3,15 @@ import type { ProjectMotif } from '../data/projects';
 interface ProjectArtworkProps {
   motif: ProjectMotif;
   index: string;
-  mediaUrl?: string;
+  thumbnail?: string;
 }
 
-export function ProjectArtwork({ motif, index, mediaUrl }: ProjectArtworkProps) {
-  if (mediaUrl) {
-    const isVideo = /\.(mp4|webm|mov)$/i.test(mediaUrl);
+export function ProjectArtwork({ motif, index, thumbnail }: ProjectArtworkProps) {
+  if (thumbnail) {
+    const isVideo = /\.(mp4|webm|mov)$/i.test(thumbnail);
     return isVideo ? (
       <video
-        src={mediaUrl}
+        src={thumbnail}
         autoPlay
         loop
         muted
@@ -20,8 +20,8 @@ export function ProjectArtwork({ motif, index, mediaUrl }: ProjectArtworkProps) 
       />
     ) : (
       <img
-        src={mediaUrl}
-        alt={`Project ${index}`}
+        src={thumbnail}
+        alt={`Project ${index} thumbnail`}
         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
       />
     );

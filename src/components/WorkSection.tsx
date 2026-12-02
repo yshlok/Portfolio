@@ -26,24 +26,24 @@ export function WorkSection() {
 
   return (
     <section id="work" className="relative border-t border-white/[0.06] px-6 py-24 sm:px-10 lg:px-14">
-      <div className="mx-auto w-full max-w-[1440px] xl:pr-20">
+      <div className="mx-auto w-full max-w-7xl xl:pr-16">
         {/* Header & Filter Tabs */}
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, y: 16, filter: 'blur(6px)' }}
+          whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.55 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           className="mb-12 flex flex-wrap items-end justify-between gap-6"
         >
           <div>
-            <p className="font-mono-code text-xs tracking-[0.22em] text-zinc-500">02 · SELECTED WORK</p>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
-              Apps, Software &amp;{' '}
+            <p className="font-mono-code text-xs tracking-[0.2em] text-zinc-500">PROJECTS</p>
+            <h2 className="mt-2 font-display text-3xl font-bold text-white sm:text-5xl">
+              Selected{' '}
               <span
                 className="font-editorial font-normal italic"
                 style={{ color: 'var(--accent)' }}
               >
-                Websites
+                Work
               </span>
             </h2>
           </div>
@@ -56,7 +56,7 @@ export function WorkSection() {
                   key={tab.id}
                   type="button"
                   onClick={() => setFilter(tab.id)}
-                  className={`relative cursor-pointer rounded-full px-4 py-2 text-xs font-medium transition-colors sm:px-5 ${
+                  className={`relative cursor-pointer rounded-full px-4 py-2 text-xs font-medium transition-colors active:scale-95 sm:px-5 ${
                     active ? 'text-white' : 'text-zinc-400 hover:text-zinc-200'
                   }`}
                 >
@@ -74,23 +74,23 @@ export function WorkSection() {
           </div>
         </motion.div>
 
-        {/* Wide 3-Column Grid */}
+        {/* 3-Column Grid (large boxes do not trigger small-button aiming reticle) */}
         <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
           {visibleProjects.map((project, idx) => (
             <motion.article
               key={project.id}
-              data-target="true"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              data-no-aim="true"
+              initial={{ opacity: 0, y: 18, filter: 'blur(6px)' }}
+              whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
               viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.45, delay: idx * 0.05 }}
+              transition={{ duration: 0.45, delay: idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
               onClick={() => setSelectedId(project.id)}
               onMouseMove={(e) => {
                 const rect = e.currentTarget.getBoundingClientRect();
                 e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
                 e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
               }}
-              className="glass-card group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-1.5 hover:border-white/20"
+              className="glass-card group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-1.5 hover:border-white/20 active:scale-[0.99]"
             >
               <div
                 aria-hidden="true"
@@ -106,7 +106,7 @@ export function WorkSection() {
                   <ProjectArtwork
                     motif={project.motif}
                     index={project.index}
-                    mediaUrl={project.mediaUrl}
+                    thumbnail={project.thumbnail}
                   />
                   <span className="absolute top-3.5 right-3.5 rounded-full border border-white/10 bg-black/65 px-3 py-1 font-mono-code text-[10px] text-zinc-300 backdrop-blur-sm">
                     {project.status}
@@ -126,7 +126,7 @@ export function WorkSection() {
                     <ArrowUpRight className="h-4 w-4 text-zinc-500 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
                   </h3>
 
-                  <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">{project.tagline}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-zinc-400">{project.tagline}</p>
                 </div>
               </div>
 

@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { CraftSection } from './components/CraftSection';
 import { EclipseCanvas } from './components/EclipseCanvas';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
@@ -9,7 +8,7 @@ import { TargetCursor } from './components/TargetCursor';
 import { WorkSection } from './components/WorkSection';
 import type { ToneId } from './data/projects';
 
-const SECTION_IDS = ['intro', 'work', 'craft'];
+const SECTION_IDS = ['intro', 'work'];
 
 export function App() {
   const [tone, setTone] = useState<ToneId>('amber');
@@ -26,7 +25,7 @@ export function App() {
       const total = doc.scrollHeight - window.innerHeight;
       setScrollProgress(total > 0 ? window.scrollY / total : 0);
 
-      const probeY = window.scrollY + window.innerHeight * 0.35;
+      const probeY = window.scrollY + window.innerHeight * 0.38;
       let current = 'intro';
       for (const id of SECTION_IDS) {
         const el = document.getElementById(id);
@@ -60,7 +59,6 @@ export function App() {
       <main className="relative z-10">
         <Hero />
         <WorkSection />
-        <CraftSection tone={tone} />
       </main>
 
       <Footer />
